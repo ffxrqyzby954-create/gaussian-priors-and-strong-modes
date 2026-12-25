@@ -1,0 +1,81 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[a4paper,textwidth=158mm,textheight=234mm,centering]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,pdfauthor={Zhouding Liu}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf 1}
+\allowdisplaybreaks
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft --- Version 1.0, December 25, 2026}
+\title[Coercivity and posterior modes]{Cameron--Martin coercivity and strong posterior modes}
+\keywords{Gaussian measures, strong modes, Onsager--Machlup functional, inverse problems}
+\begin{document}
+\begin{abstract}
+For every nondegenerate centered Gaussian prior on an infinite-dimensional separable Banach space we construct a continuous potential whose Onsager--Machlup functional dominates a positive multiple of the squared Cameron--Martin norm. Its unique minimizer is zero. Nevertheless, along one sequence of radii every bounded family of centers captures a vanishing fraction of the optimal posterior ball mass. The likelihood has moments of all finite orders. On Hilbert spaces the potential can be smooth.
+\end{abstract}
+\maketitle
+\section{The dimension boundary}
+Let $\gamma$ be a centered nondegenerate Gaussian probability on a real separable Banach space $X$, with Cameron--Martin space $E$. For continuous $\Phi:X\to\R$, write
+\[
+ Z=\int e^{-\Phi}\,d\gamma,\quad d\mu=Z^{-1}e^{-\Phi}d\gamma,\quad
+ I(h)=\Phi(h)+\tfrac12\|h\|_E^2\quad (h\in E),
+\]
+assuming $0<Z<\infty$. Let $B_r(x)$ denote a closed norm ball, and $M_r=\sup_y\mu(B_r(y))$. A strong mode $x$ satisfies $\mu(B_r(x))/M_r\to1$ as $r\downarrow0$. Lambley \cite[Sections 4.1 and 6]{L} asks whether $A+I(h)\ge c\|h\|_E^2$ for some $A\in\R$, $c>0$ suffices for existence.
+
+\begin{thm}
+If $X$ is infinite dimensional, for every $0<c<1/2$ there exists $\Phi\le0$ with $\Phi(0)=0$, bounded and Lipschitz on each bounded ball, such that $e^{-\Phi}\in\bigcap_{1\le p<\infty}L^p(\gamma)$ and $I(h)\ge c\|h\|_E^2$. There are $r_n\downarrow0$ such that for each $R<\infty$,
+\[
+ \sup_{\|y\|_X\le R}\mu(B_{r_n}(y))/M_{r_n}\longrightarrow0.
+\]
+On a Hilbert space $\Phi$ may be chosen Fr\'echet smooth with derivatives of each order bounded on bounded balls.
+\end{thm}
+In particular, even allowing the centers to converge to a proposed mode along the prescribed radii cannot produce asymptotic maximizers. By contrast, in finite dimensions $E=X$. The posterior density with respect to Lebesgue measure is proportional to $e^{-I}$, continuous and vanishing at infinity under the stated coercivity bound. At a maximizer, its ball averages converge to its maximum, which bounds all ball averages from above. This gives a strong mode.
+
+\section{Construction and proof}
+We use standard Gaussian facts recalled in \cite{L}. Closed $E$-balls are compact in $X$ by compact embedding and weak compactness in $E$. In infinite dimensions $\gamma(E)=0$. The prior has full support and no atoms. For $h\in E$,
+\begin{equation}\label{ball}
+ e^{-\|h\|_E^2/2}\gamma(B_r(0))\le\gamma(B_r(h))\le\gamma(B_r(0)).
+\end{equation}
+The upper bound is Anderson's inequality and holds for arbitrary centers in $X$. The lower one follows by integrating the Cameron--Martin translation density over the symmetric centered ball. The linear Gaussian term has conditional mean zero there, so Jensen's inequality applies.
+
+Choose $h_0\in E$ with $\|h_0\|_X=3$, and put
+\[
+ x_n=nh_0,\qquad H_n=\tfrac12\|x_n\|_E^2+n+\log 2,\qquad d=\tfrac12-c.
+\]
+Starting with $r_0=1/2$, take $0<r_n<r_{n-1}/2$ so small that
+$\gamma(B_{r_n}(0))\le2^{-n}e^{-nH_n}$ and the sphere about $x_n$ of radius $r_n$ has zero mass. Only countably many radii violate the latter requirement. Set
+\[
+ U_n=B_{r_n}^{\circ}(x_n)\setminus\{h\in E:\|h\|_E^2\le H_n/d\}.
+\]
+This open set has the full prior mass of $B_{r_n}(x_n)$ despite excluding every point of the specified energy ball. By inner regularity there is a compact $K_n\subset U_n$ carrying at least half that mass. Choose $0<\eta_n<\operatorname{dist}(K_n,X\setminus U_n)$ and put
+\[
+ \chi_n(x)=(1-\operatorname{dist}(x,K_n)/\eta_n)_+,\qquad
+ \Phi(x)=-\sum_{n\ge1}H_n\chi_n(x).
+\]
+The supports are disjoint and each bounded ball meets finitely many. This gives the stated local bounds. In a Hilbert space cover $K_n$ by finitely many balls whose doubled closed balls lie in $U_n$. Use smooth functions $\psi_i$ of squared distance to their centers, equal to one on the smaller balls, between zero and one, and zero outside the larger balls. Replace $\chi_n$ by $1-\prod_i(1-\psi_i)$. All derivatives of each cutoff are bounded since its nonconstant part lies in a bounded ball.
+
+If $\Phi(h)<0$ for $h\in E$, its only contributing index satisfies $\|h\|_E^2>H_n/d$. Consequently $\Phi(h)\ge-H_n>-d\|h\|_E^2$. This proves the coercivity claim, and zero is the unique minimizer. For each finite $p\ge1$, \eqref{ball} yields
+\[
+ \int e^{-p\Phi}\,d\gamma\le 1+\sum_{n\ge1}2^{-n}e^{(p-n)H_n}<\infty .
+\]
+On the other hand,
+\[
+ ZM_{r_n}\ge e^{H_n}\gamma(K_n)\ge
+ \tfrac12 e^{H_n-\|x_n\|_E^2/2}\gamma(B_{r_n}(0))
+ =e^n\gamma(B_{r_n}(0)).
+\]
+For $\|y\|_X\le R$, the numerator $Z\mu(B_{r_n}(y))$ is at most
+$\sup_{B_{R+1}(0)}e^{-\Phi}\,\gamma(B_{r_n}(0))$ by Anderson's inequality. Division gives the claimed uniform convergence.\qed
+\begin{thebibliography}{1}
+\bibitem{L} H. Lambley, Strong maximum a posteriori estimation in Banach spaces with Gaussian priors, \emph{Inverse Problems} \textbf{39} (2023), 125010. \href{https://doi.org/10.1088/1361-6420/ad07a4}{doi:10.1088/1361-6420/ad07a4}.
+\end{thebibliography}
+\end{document}
